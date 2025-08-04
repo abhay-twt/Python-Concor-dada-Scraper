@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📦 Container Status Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="main-container">
+    <div class="card">
+      <h1>📦 Container Status Tracker</h1>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Upload CSV File:</label>
+          <input type="file" name="csv_file">
+        </div>
+
+        <div class="divider">— OR —</div>
+
+        <div class="form-group">
+          <label>Enter Container Number:</label>
+          <input type="text" name="container_no" placeholder="e.g. TLLU1234567">
+        </div>
+
+        <button type="submit">🚀 Track</button>
+      </form>
+    </div>
+
+    {% if tables %}
+    <div class="card result-card">
+      <div class="result-header">
+        <h2>🔍 Tracking Results</h2>
+        <a href="/download?file={{ file }}" class="download-btn">⬇ Download CSV</a>
+      </div>
+      <div class="table-wrapper">
+        {{ tables | safe }}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

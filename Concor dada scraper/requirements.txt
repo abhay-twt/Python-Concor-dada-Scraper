@@ -1,0 +1,6 @@
+flask
+selenium
+gspread
+oauth2client
+bs4
+pandas
